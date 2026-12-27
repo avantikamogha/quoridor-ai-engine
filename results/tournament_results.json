@@ -1,0 +1,50 @@
+[
+  {
+    "matchup": "1. Baseline vs. Greedy",
+    "agent_a_name": "Baseline (Path-Follower)",
+    "agent_b_name": "Greedy (Depth-1)",
+    "games_played": 10,
+    "agent_a_wins": 5,
+    "agent_b_wins": 5,
+    "draws": 0,
+    "agent_a_win_rate": 50.0,
+    "agent_b_win_rate": 50.0,
+    "avg_turns": 14.0,
+    "agent_a_avg_nodes": 1.2,
+    "agent_b_avg_nodes": 31.9,
+    "agent_a_avg_time_ms": 0.02,
+    "agent_b_avg_time_ms": 2.0
+  },
+  {
+    "matchup": "2. Greedy vs. Minimax D2",
+    "agent_a_name": "Greedy (Depth-1)",
+    "agent_b_name": "Minimax D2 (Alpha-Beta)",
+    "games_played": 10,
+    "agent_a_wins": 0,
+    "agent_b_wins": 10,
+    "draws": 0,
+    "agent_a_win_rate": 0.0,
+    "agent_b_win_rate": 100.0,
+    "avg_turns": 26.5,
+    "agent_a_avg_nodes": 41.2,
+    "agent_b_avg_nodes": 166.2,
+    "agent_a_avg_time_ms": 2.55,
+    "agent_b_avg_time_ms": 59.39
+  },
+  {
+    "matchup": "3. Minimax D2 vs. Minimax D3",
+    "agent_a_name": "Minimax D2 (Alpha-Beta)",
+    "agent_b_name": "Minimax D3 (Alpha-Beta)",
+    "games_played": 10,
+    "agent_a_wins": 1,
+    "agent_b_wins": 9,
+    "draws": 0,
+    "agent_a_win_rate": 10.0,
+    "agent_b_win_rate": 90.0,
+    "avg_turns": 75.0,
+    "agent_a_avg_nodes": 227.7,
+    "agent_b_avg_nodes": 3076.9,
+    "agent_a_avg_time_ms": 91.2,
+    "agent_b_avg_time_ms": 495.05
+  }
+]
