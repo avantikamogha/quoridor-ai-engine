@@ -79,3 +79,35 @@ The web interface provides real-time human-vs-AI gameplay alongside live search 
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
+```
+
+---
+
+## Screenshots & Results
+
+### Interactive Streamlit UI
+
+#### 1. Main Game Board (`app.py`)
+*9×9 SVG board with placed walls, BFS shortest-path overlays, and click-to-move / click-to-place controls.*
+
+![Quoridor Main Game Board](assets/game_board.png)
+
+#### 2. Opponent AI Tier Selector
+*Sidebar dropdown for switching between Agent 0, 1, 2, and 3, along with the heuristic wall-weight slider (`λ`) and path overlay toggle.*
+
+![Opponent AI Tier Dropdown](assets/ai_selector.png)
+
+#### 3. Decision Explainability Panel
+*Live telemetry showing the active agent's strategy description, search depth (`d`), heuristic score `f(s)`, nodes explored, turn latency (ms), α-β cutoffs, and shortest BFS paths.*
+
+![Decision Explainability Panel](assets/explainability_panel.png)
+
+---
+
+### Benchmark Charts
+
+#### Search Tree Complexity (Nodes Explored vs. Depth)
+![Nodes Explored vs Depth](results/nodes_vs_depth.png)
+
+#### Multi-Tier Agent Win-Rate Matrix
+![Win Rate Matrix](results/win_rate_matrix.png)
