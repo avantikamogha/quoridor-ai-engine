@@ -1,4 +1,4 @@
-"""Milestone 12 verification tests for Agent 0 (Path-Follower) and Agent 1 (Greedy)."""
+"""Verification tests for Agent 0: Path-Follower (Baseline) and Agent 1: Greedy (Depth-1)."""
 
 import sys
 from pathlib import Path

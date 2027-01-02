@@ -22,7 +22,7 @@ class SearchTimeout(Exception):
 
 
 class AlphaBetaAgent(BaseAgent):
-    """Agent 3 (Alpha-Beta Search): Exact Minimax with alpha-beta cutoffs & move ordering."""
+    """Alpha-Beta search with cutoffs and move ordering."""
 
     def __init__(
         self,
@@ -37,7 +37,14 @@ class AlphaBetaAgent(BaseAgent):
     ) -> None:
         if depth < 1:
             raise ValueError("Search depth must be >= 1.")
-        super().__init__(name=name or f"Agent-3 (Alpha-Beta D{depth})")
+        default_name = (
+            "Agent 2: Minimax (Depth-2)"
+            if depth == 2
+            else "Agent 3: Alpha-Beta (Depth-3)"
+            if depth == 3
+            else f"Agent-3 (Alpha-Beta D{depth})"
+        )
+        super().__init__(name=name or default_name)
         self.depth = depth
         self.wall_weight = wall_weight
         self.prune_symmetry = prune_symmetry

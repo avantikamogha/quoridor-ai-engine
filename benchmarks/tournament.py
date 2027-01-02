@@ -149,34 +149,42 @@ def run_full_tournament(
     """Run the 30-game (3 x 10) multi-tier Quoridor tournament and save telemetry."""
     matchups: List[Tuple[str, AgentFactory, AgentFactory]] = [
         (
-            "1. Baseline vs. Greedy",
-            lambda seed: PathFollowerAgent(name="Baseline (Path-Follower)"),
-            lambda seed: GreedyAgent(wall_weight=0.85, seed=100 + seed, name="Greedy (Depth-1)"),
+            "1. Agent 0: Path-Follower (Baseline) vs. Agent 1: Greedy (Depth-1)",
+            lambda seed: PathFollowerAgent(name="Agent 0: Path-Follower (Baseline)"),
+            lambda seed: GreedyAgent(
+                wall_weight=0.85,
+                seed=100 + seed,
+                name="Agent 1: Greedy (Depth-1)",
+            ),
         ),
         (
-            "2. Greedy vs. Minimax D2",
-            lambda seed: GreedyAgent(wall_weight=0.85, seed=200 + seed, name="Greedy (Depth-1)"),
+            "2. Agent 1: Greedy (Depth-1) vs. Agent 2: Minimax (Depth-2)",
+            lambda seed: GreedyAgent(
+                wall_weight=0.85,
+                seed=200 + seed,
+                name="Agent 1: Greedy (Depth-1)",
+            ),
             lambda seed: AlphaBetaAgent(
                 depth=2,
                 wall_weight=1.15,
                 seed=200 + seed,
-                name="Minimax D2 (Alpha-Beta)",
+                name="Agent 2: Minimax (Depth-2)",
             ),
         ),
         (
-            "3. Minimax D2 vs. Minimax D3",
+            "3. Agent 2: Minimax (Depth-2) vs. Agent 3: Alpha-Beta (Depth-3)",
             lambda seed: AlphaBetaAgent(
                 depth=2,
                 wall_weight=1.15,
                 seed=300 + seed,
-                name="Minimax D2 (Alpha-Beta)",
+                name="Agent 2: Minimax (Depth-2)",
             ),
             lambda seed: AlphaBetaAgent(
                 depth=3,
                 wall_weight=1.15,
                 max_time_sec=1.5,
                 seed=300 + seed,
-                name="Minimax D3 (Alpha-Beta)",
+                name="Agent 3: Alpha-Beta (Depth-3)",
             ),
         ),
     ]

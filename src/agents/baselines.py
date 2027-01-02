@@ -1,4 +1,4 @@
-""" Baseline Agents (Agent 0 Path-Follower & Agent 1 Depth-1 Greedy)."""
+"""Baseline agents matching the app.py dropdown labels."""
 
 from abc import ABC, abstractmethod
 import random
@@ -21,9 +21,9 @@ class BaseAgent(ABC):
 
 
 class PathFollowerAgent(BaseAgent):
-    """Agent 0 (Baseline): Walks strictly along the BFS shortest path; never places walls."""
+    """Agent 0: Path-Follower (Baseline): Walks strictly along the BFS shortest path."""
 
-    def __init__(self, name: str = "Agent-0 (Path-Follower)") -> None:
+    def __init__(self, name: str = "Agent 0: Path-Follower (Baseline)") -> None:
         super().__init__(name=name)
 
     def choose_action(self, state: QuoridorState) -> Action:
@@ -52,13 +52,13 @@ class PathFollowerAgent(BaseAgent):
 
 
 class GreedyAgent(BaseAgent):
-    """Agent 1 (Depth-1 Greedy): Evaluates immediate legal actions with f(s) and picks the max."""
+    """Agent 1: Greedy (Depth-1): Evaluates immediate legal actions with f(s)."""
 
     def __init__(
         self,
         wall_weight: float = DEFAULT_WALL_WEIGHT,
         seed: Optional[int] = 42,
-        name: str = "Agent-1 (Depth-1 Greedy)",
+        name: str = "Agent 1: Greedy (Depth-1)",
     ) -> None:
         super().__init__(name=name)
         self.wall_weight = wall_weight

@@ -1,8 +1,8 @@
 [
   {
-    "matchup": "1. Baseline vs. Greedy",
-    "agent_a_name": "Baseline (Path-Follower)",
-    "agent_b_name": "Greedy (Depth-1)",
+    "matchup": "1. Agent 0: Path-Follower (Baseline) vs. Agent 1: Greedy (Depth-1)",
+    "agent_a_name": "Agent 0: Path-Follower (Baseline)",
+    "agent_b_name": "Agent 1: Greedy (Depth-1)",
     "games_played": 10,
     "agent_a_wins": 5,
     "agent_b_wins": 5,
@@ -16,9 +16,9 @@
     "agent_b_avg_time_ms": 2.0
   },
   {
-    "matchup": "2. Greedy vs. Minimax D2",
-    "agent_a_name": "Greedy (Depth-1)",
-    "agent_b_name": "Minimax D2 (Alpha-Beta)",
+    "matchup": "2. Agent 1: Greedy (Depth-1) vs. Agent 2: Minimax (Depth-2)",
+    "agent_a_name": "Agent 1: Greedy (Depth-1)",
+    "agent_b_name": "Agent 2: Minimax (Depth-2)",
     "games_played": 10,
     "agent_a_wins": 0,
     "agent_b_wins": 10,
@@ -32,9 +32,9 @@
     "agent_b_avg_time_ms": 59.39
   },
   {
-    "matchup": "3. Minimax D2 vs. Minimax D3",
-    "agent_a_name": "Minimax D2 (Alpha-Beta)",
-    "agent_b_name": "Minimax D3 (Alpha-Beta)",
+    "matchup": "3. Agent 2: Minimax (Depth-2) vs. Agent 3: Alpha-Beta (Depth-3)",
+    "agent_a_name": "Agent 2: Minimax (Depth-2)",
+    "agent_b_name": "Agent 3: Alpha-Beta (Depth-3)",
     "games_played": 10,
     "agent_a_wins": 1,
     "agent_b_wins": 9,

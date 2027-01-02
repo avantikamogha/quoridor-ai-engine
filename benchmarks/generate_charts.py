@@ -106,12 +106,12 @@ def plot_win_rate_matrix(tournament_json: Path, out_path: Path) -> None:
     with tournament_json.open("r", encoding="utf-8") as f:
         records = json.load(f)
 
-    # 4 tiers: Agent 0 (Baseline), Agent 1 (Greedy D1), Agent 2 (AB D2), Agent 3 (AB D3)
+    # 4 tiers matching the app.py dropdown labels
     labels = [
-        "Agent 0\n(Path-Follower)",
-        "Agent 1\n(Greedy D1)",
-        "Agent 2\n(Alpha-Beta D2)",
-        "Agent 3\n(Alpha-Beta D3)",
+        "Agent 0:\nPath-Follower (Baseline)",
+        "Agent 1:\nGreedy (Depth-1)",
+        "Agent 2:\nMinimax (Depth-2)",
+        "Agent 3:\nAlpha-Beta (Depth-3)",
     ]
     matrix = np.full((4, 4), np.nan)
 

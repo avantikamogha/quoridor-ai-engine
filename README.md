@@ -30,10 +30,10 @@ The engine includes four progressively stronger agents built on a shared `BaseAg
 
 | Agent | Name | Depth | Strategy & Behavior |
 | :--- | :--- | :---: | :--- |
-| **Agent 0** | **Path-Follower (Baseline)** | `d = 0` | Computes the shortest orthogonal path to Row 0 using BFS and steps forward on every turn. **Never places walls.** |
-| **Agent 1** | **Greedy** | `d = 1` | Evaluates every immediate legal pawn move and wall placement using the linear heuristic `f(s)` and selects the highest-scoring action without anticipating opponent replies. |
-| **Agent 2** | **Alpha-Beta Minimax** | `d = 2` | Performs 2-ply Minimax search with α-β pruning (simulating its own move plus the opponent's best counter-move). Unlocks multi-wall containment and jump defense while cutting ~91.8% of explored nodes compared to raw Minimax. |
-| **Agent 3** | **Alpha-Beta + Move Ordering** | `d ≤ 3` | Runs Iterative Deepening α-β search up to Depth 3 within a **1.5s** per-move time budget. Orders advancing pawn steps first, direct path-cutting walls second, and flanking walls third to trigger earlier β-cutoffs. |
+| **Agent 0** | **Agent 0: Path-Follower (Baseline)** | `d = 0` | Computes the shortest orthogonal path to Row 0 using BFS and steps forward on every turn. **Never places walls.** |
+| **Agent 1** | **Agent 1: Greedy (Depth-1)** | `d = 1` | Evaluates every immediate legal pawn move and wall placement using the linear heuristic `f(s)` and selects the highest-scoring action without anticipating opponent replies. |
+| **Agent 2** | **Agent 2: Minimax (Depth-2)** | `d = 2` | Performs 2-ply Minimax search with α-β pruning (simulating its own move plus the opponent's best counter-move). Unlocks multi-wall containment and jump defense while cutting ~91.8% of explored nodes compared to raw Minimax. |
+| **Agent 3** | **Agent 3: Alpha-Beta (Depth-3)** | `d ≤ 3` | Runs Iterative Deepening α-β search up to Depth 3 within a **1.5s** per-move time budget. Orders advancing pawn steps first, direct path-cutting walls second, and flanking walls third to trigger earlier β-cutoffs. |
 
 ### Heuristic Evaluation Function
 Non-terminal positions are scored from the AI's perspective using:
@@ -60,7 +60,7 @@ The web interface provides real-time human-vs-AI gameplay alongside live search 
 * **Click-to-Place Wall Tab:** Orientation selector (`Horizontal (H)` / `Vertical (V)`) paired with an 8×8 wall intersection grid. Illegal placements (out of walls, overlaps, crossings, or Blocked-Goal violations) trigger specific diagnostic error banners.
 
 ### Sidebar: Control & Decision Explainability Panel
-* **Opponent AI Tier Dropdown:** Dynamically switch between **Agent 0, 1, 2, or 3** at any point during a match.
+* **Opponent AI Tier Dropdown:** Dynamically switch between **Agent 0: Path-Follower (Baseline)**, **Agent 1: Greedy (Depth-1)**, **Agent 2: Minimax (Depth-2)**, or **Agent 3: Alpha-Beta (Depth-3)** at any point during a match.
 * **Heuristic Wall Weight (`λ`) Slider:** Adjust `λ` between `0.50` and `2.00` (default `1.15`) to observe how AI wall aggressiveness changes in real time.
 * **BFS Path Overlay Toggle & Reset Game Button:** Show/hide shortest paths on the board or start a fresh match.
 * **Decision Explainability Panel:** Updates on every turn and displays:
@@ -93,7 +93,7 @@ streamlit run app.py
 ![Quoridor Main Game Board](assets/game_board.png)
 
 #### 2. Opponent AI Tier Selector
-*Sidebar dropdown for switching between Agent 0, 1, 2, and 3, along with the heuristic wall-weight slider (`λ`) and path overlay toggle.*
+*Sidebar dropdown for switching between Agent 0: Path-Follower (Baseline), Agent 1: Greedy (Depth-1), Agent 2: Minimax (Depth-2), and Agent 3: Alpha-Beta (Depth-3), along with the heuristic wall-weight slider (`λ`) and path overlay toggle.*
 
 ![Opponent AI Tier Dropdown](assets/ai_selector.png)
 

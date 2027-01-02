@@ -21,7 +21,7 @@ def _apply_action(state: QuoridorState, action: Action) -> QuoridorState:
 
 
 class MinimaxAgent(BaseAgent):
-    """Agent 2 (Classic Minimax): Exhaustive depth-limited Minimax without pruning."""
+    """Agent 2: Minimax (Depth-2): Exhaustive depth-limited Minimax."""
 
     def __init__(
         self,
@@ -34,7 +34,12 @@ class MinimaxAgent(BaseAgent):
     ) -> None:
         if depth < 1:
             raise ValueError("Search depth must be >= 1.")
-        super().__init__(name=name or f"Agent-2 (Minimax D{depth})")
+        default_name = (
+            "Agent 2: Minimax (Depth-2)"
+            if depth == 2
+            else f"Agent-2 (Minimax D{depth})"
+        )
+        super().__init__(name=name or default_name)
         self.depth = depth
         self.wall_weight = wall_weight
         self.prune_symmetry = prune_symmetry
