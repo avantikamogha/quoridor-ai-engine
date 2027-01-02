@@ -40,3 +40,42 @@ Non-terminal positions are scored from the AI's perspective using:
 
 ```text
 f(s) = (d_opp - d_AI) + λ * (W_AI - W_opp)
+```
+
+* `d_opp`, `d_AI`: Shortest BFS path lengths to each player's goal row.
+* `W_AI`, `W_opp`: Remaining wall counts.
+* `λ = 1.15` (calibrated wall weight): Rejects weak 1-step wall delays (`+1.0 - 1.15 = -0.15`) and accepts tactical 2+ step detours (`+2.0 - 1.15 = +0.85`).
+* **Terminal States:** Assigned dominant scores of `+100,000 + depth` (win) and `-100,000 - depth` (loss) so faster forced wins are always prioritized.
+
+---
+
+## Interactive Streamlit UI (`app.py`)
+
+The web interface provides real-time human-vs-AI gameplay alongside live search telemetry:
+
+### Main Board & Controls
+* **9×9 SVG Game Board:** Renders Player 1 (Blue) and Player 2 (Red/AI) pawns, placed 2-unit wooden walls, row/column coordinates, green highlights for legal moves/jumps, and optional color-coded **BFS shortest-path overlays**.
+* **Wall & Status Bar:** Displays remaining wall supplies (`X / 10`) for both players and the active turn/winner indicator.
+* **Click-to-Move Pawn Tab:** Interactive 9×9 button grid for moving your pawn, with instant error prompts if an illegal square is clicked.
+* **Click-to-Place Wall Tab:** Orientation selector (`Horizontal (H)` / `Vertical (V)`) paired with an 8×8 wall intersection grid. Illegal placements (out of walls, overlaps, crossings, or Blocked-Goal violations) trigger specific diagnostic error banners.
+
+### Sidebar: Control & Decision Explainability Panel
+* **Opponent AI Tier Dropdown:** Dynamically switch between **Agent 0, 1, 2, or 3** at any point during a match.
+* **Heuristic Wall Weight (`λ`) Slider:** Adjust `λ` between `0.50` and `2.00` (default `1.15`) to observe how AI wall aggressiveness changes in real time.
+* **BFS Path Overlay Toggle & Reset Game Button:** Show/hide shortest paths on the board or start a fresh match.
+* **Decision Explainability Panel:** Updates on every turn and displays:
+  * **Strategy Description Card** for the currently selected agent
+  * **Active Search Depth (`d`)** (completed depth vs. max depth)
+  * **Heuristic Score `f(s)`** from the AI's perspective
+  * **Nodes Explored** during the latest AI turn
+  * **Time Taken (ms)** per AI move
+  * **P1 & P2 BFS Shortest Path Lengths** (in steps)
+  * **Last AI Move & α-β Cutoffs** count
+
+---
+
+## Setup & Usage
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
